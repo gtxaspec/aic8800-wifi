@@ -1,3 +1,4 @@
+ccflags-y += -include $(src)/../aic_compat.h
 CONFIG_AIC8800_BTLPM_SUPPORT = m
 
 obj-$(CONFIG_AIC8800_BTLPM_SUPPORT) := aic8800_btlpm.o

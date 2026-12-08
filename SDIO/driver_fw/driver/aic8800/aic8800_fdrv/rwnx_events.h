@@ -271,7 +271,11 @@ DECLARE_EVENT_CLASS(
 		__entry->sta_idx = sta_idx;
 		__entry->frame_control = mgmt->frame_control;
 		__entry->action_cat = mgmt->u.action.category;
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 1, 0)
+		__entry->action_type = mgmt->u.action.action_code;
+#else
 		__entry->action_type = mgmt->u.action.u.wme_action.action_code;
+#endif
 		__entry->action_p2p = *((u8 *)&mgmt->u.action.category
 								 + MGMT_ACTION_OUI_SUBTYPE_OFFSET);
 				   ),

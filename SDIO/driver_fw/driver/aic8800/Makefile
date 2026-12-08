@@ -2,6 +2,12 @@ CONFIG_AIC8800_BTLPM_SUPPORT := m
 CONFIG_AIC8800_WLAN_SUPPORT := m
 CONFIG_AIC_WLAN_SUPPORT := m
 
+# The Bluetooth LPM helper needs linux/of_gpio.h, which newer kernels
+# (7.x) no longer have; Wi-Fi does not use the helper
+ifeq ($(wildcard $(srctree)/include/linux/of_gpio.h),)
+CONFIG_AIC8800_BTLPM_SUPPORT := n
+endif
+
 obj-$(CONFIG_AIC8800_BTLPM_SUPPORT) += aic8800_btlpm/
 obj-$(CONFIG_AIC8800_WLAN_SUPPORT) += aic8800_fdrv/
 obj-$(CONFIG_AIC_WLAN_SUPPORT) += aic8800_bsp/
@@ -75,7 +81,7 @@ install:
 	mkdir -p $(MODDESTDIR)
 	install -p -m 644 aic8800_bsp/aic8800_bsp.ko  $(MODDESTDIR)/
 	install -p -m 644 aic8800_fdrv/aic8800_fdrv.ko  $(MODDESTDIR)/
-	install -p -m 644 aic8800_btlpm/aic8800_btlpm.ko  $(MODDESTDIR)/
+	[ ! -f aic8800_btlpm/aic8800_btlpm.ko ] || install -p -m 644 aic8800_btlpm/aic8800_btlpm.ko  $(MODDESTDIR)/
 	/sbin/depmod -a ${KVER}
 
 uninstall:
