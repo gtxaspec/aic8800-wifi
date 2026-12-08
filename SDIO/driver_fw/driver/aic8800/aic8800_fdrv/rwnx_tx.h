@@ -133,6 +133,8 @@ struct rwnx_sw_txhdr {
     u8 raw_frame;
     u8 fixed_rate;
     u16 rate_config;
+    /* mgmt frames: cookie reported in cfg80211_mgmt_tx_status() */
+    u64 cookie;
 };
 
 /**

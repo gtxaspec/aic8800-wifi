@@ -1,3 +1,4 @@
+ccflags-y += -include $(src)/../aic_compat.h
 CONFIG_SDIO_SUPPORT := y
 CONFIG_SDIO_PWRCTRL := y
 CONFIG_AIC_FW_PATH = "/usr/lib/firmware"

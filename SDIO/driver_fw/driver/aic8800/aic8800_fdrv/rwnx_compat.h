@@ -445,4 +445,21 @@ enum {
 typedef __s64 time64_t;
 #endif
 
+/*
+ * 7.3: cfg80211 pre-assigns the cookie of remain_on_channel, mgmt_tx and
+ * probe_peer and passes it in by value; the driver reports that value back
+ * (0 = nobody waits for a status). Older kernels expect the driver to pick
+ * the cookie. rwnx_cookie() returns the value to report and, on old kernels,
+ * hands the generated one back to cfg80211.
+ */
+static inline u64 rwnx_cookie(u64 *cookie, u64 generated)
+{
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 3, 0)
+	return *cookie;
+#else
+	*cookie = generated;
+	return generated;
+#endif
+}
+
 #endif /* _RWNX_COMPAT_H_ */
