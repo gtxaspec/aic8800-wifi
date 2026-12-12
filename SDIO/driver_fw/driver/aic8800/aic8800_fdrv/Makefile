@@ -1,3 +1,4 @@
+ccflags-y += -include $(src)/../aic_compat.h
 EXTRA_CFLAGS += $(USER_EXTRA_CFLAGS)
 EXTRA_CFLAGS += -Wno-implicit-fallthrough
 #EXTRA_CFLAGS += -Wno-unused-function
