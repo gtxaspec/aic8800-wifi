@@ -1,3 +1,4 @@
+#include "aic_linux73_compat.h"
 #include <linux/version.h>
 #include <linux/init.h>
 #include <linux/module.h>

@@ -118,6 +118,7 @@ struct rwnx_amsdu {
  * @desc Buffer description that will be copied in shared mem for FW
  */
 struct rwnx_sw_txhdr {
+    u64 mgmt_cookie;
     struct rwnx_sta *rwnx_sta;
     struct rwnx_vif *rwnx_vif;
     struct rwnx_txq *txq;

@@ -1,3 +1,4 @@
+#include "aic_linux73_compat.h"
 #include "aic_vendor.h"
 #include "rwnx_defs.h"
 #include <linux/init.h>

@@ -1,3 +1,4 @@
+#include "aic_linux73_compat.h"
 #include "rwnx_main.h"
 #include "rwnx_msg_tx.h"
 #include "reg_access.h"
