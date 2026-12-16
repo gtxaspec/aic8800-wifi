@@ -2251,8 +2251,9 @@ int rwnx_txdatacfm(void *pthis, void *host_id)
                        (sw_txhdr->rwnx_sta) ? sw_txhdr->rwnx_sta->sta_idx : 0xFF,
                        rwnx_txst.acknowledged);
 #endif
-        /* Confirm transmission to CFG80211 */
-        cfg80211_mgmt_tx_status(&sw_txhdr->rwnx_vif->wdev,
+        /* Monitor injection has no cfg80211 request/cookie to complete. */
+        if (!sw_txhdr->raw_frame)
+            cfg80211_mgmt_tx_status(&sw_txhdr->rwnx_vif->wdev,
                                 sw_txhdr->mgmt_cookie,
                                 (skb->data + sw_txhdr->headroom),
                                 sw_txhdr->frame_len,

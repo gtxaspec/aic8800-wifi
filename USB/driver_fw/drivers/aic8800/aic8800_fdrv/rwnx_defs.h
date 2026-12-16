@@ -284,6 +284,8 @@ struct apm_probe_sta {
        u8 sta_mac_addr[6];
        u8 vif_idx;
        u64 probe_id;
+       /* Protected with rwnx_hw->cb_lock; immutable until status is sent. */
+       bool pending;
        struct work_struct apmprobestaWork;
        struct workqueue_struct *apmprobesta_wq;
 };

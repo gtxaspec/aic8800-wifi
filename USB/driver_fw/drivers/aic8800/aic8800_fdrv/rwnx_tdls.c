@@ -1,6 +1,3 @@
-#if LINUX_VERSION_CODE < KERNEL_VERSION(7, 3, 0)
-#define tdls_discover_resp u.tdls_discover_resp
-#endif
 /**
  ******************************************************************************
  *
@@ -121,14 +118,17 @@ rwnx_prep_tdls_direct(struct rwnx_hw *rwnx_hw, struct rwnx_vif *rwnx_vif,
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 3, 0)
         skb_put(skb, 2 + sizeof(mgmt->u.action.tdls_discover_resp));
         mgmt->u.action.action_code = WLAN_PUB_ACTION_TDLS_DISCOVER_RES;
-#else
-        skb_put(skb, 1 + sizeof(mgmt->u.action.tdls_discover_resp));
-        mgmt->u.action.tdls_discover_resp.action_code = WLAN_PUB_ACTION_TDLS_DISCOVER_RES;
-#endif
-        mgmt->u.action.category = WLAN_CATEGORY_PUBLIC;
         mgmt->u.action.tdls_discover_resp.dialog_token = dialog_token;
         mgmt->u.action.tdls_discover_resp.capability =
             cpu_to_le16(rwnx_get_tdls_sta_capab(rwnx_vif, status_code));
+#else
+        skb_put(skb, 1 + sizeof(mgmt->u.action.u.tdls_discover_resp));
+        mgmt->u.action.u.tdls_discover_resp.action_code = WLAN_PUB_ACTION_TDLS_DISCOVER_RES;
+        mgmt->u.action.u.tdls_discover_resp.dialog_token = dialog_token;
+        mgmt->u.action.u.tdls_discover_resp.capability =
+            cpu_to_le16(rwnx_get_tdls_sta_capab(rwnx_vif, status_code));
+#endif
+        mgmt->u.action.category = WLAN_CATEGORY_PUBLIC;
         break;
     default:
         return -EINVAL;
@@ -770,7 +770,7 @@ rwnx_tdls_send_mgmt_packet_data(struct rwnx_hw *rwnx_hw, struct rwnx_vif *rwnx_v
     if (action_code == WLAN_PUB_ACTION_TDLS_DISCOVER_RES) {
         u64 cookie = 0;
         #if (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 14, 0))
-        struct cfg80211_mgmt_tx_params params;
+        struct cfg80211_mgmt_tx_params params = {0};
 
         params.len = skb->len;
         params.buf = skb->data;
@@ -779,6 +779,8 @@ rwnx_tdls_send_mgmt_packet_data(struct rwnx_hw *rwnx_hw, struct rwnx_vif *rwnx_v
         ret = rwnx_start_mgmt_xmit(rwnx_vif, NULL, NULL, false, 0, skb->data, skb->len, false, false, &cookie);
         #endif /* LINUX_VERSION_CODE >= KERNEL_VERSION(3, 14, 0) */
 
+        /* rwnx_start_mgmt_xmit copies the frame before returning. */
+        dev_kfree_skb(skb);
         return ret;
     }
 

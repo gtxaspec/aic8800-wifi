@@ -2053,7 +2053,7 @@ check_len_update:
         rwnx_vif = rwnx_rx_get_vif(rwnx_hw, hw_rxhdr->flags_vif_idx);
         if (rwnx_vif) {
             cfg80211_rx_spurious_frame(rwnx_vif->ndev, hdr->addr2,
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 0, 0)
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 17, 0)
  -1,
 #endif
  GFP_ATOMIC);
@@ -2153,7 +2153,7 @@ check_len_update:
                 if (hw_rxhdr->flags_is_4addr && !rwnx_vif->use_4addr) {
                     cfg80211_rx_unexpected_4addr_frame(rwnx_vif->ndev,
                                                        sta->mac_addr,
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 0, 0)
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 17, 0)
  -1,
 #endif
  GFP_ATOMIC);
