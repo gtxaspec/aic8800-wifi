@@ -1,4 +1,3 @@
-#include "aic_linux73_compat.h"
 #include <linux/version.h>
 #include <linux/vmalloc.h>
 #include "aicbluetooth_cmds.h"

@@ -1,4 +1,3 @@
-#include "aic_linux73_compat.h"
 #include <linux/module.h>
 #include <linux/inetdevice.h>
 #include <linux/version.h>

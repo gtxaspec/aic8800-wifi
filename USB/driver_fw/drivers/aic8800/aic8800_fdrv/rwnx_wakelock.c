@@ -1,4 +1,3 @@
-#include "aic_linux73_compat.h"
 #include <linux/kernel.h>
 #include <linux/version.h>
 #include <linux/platform_device.h>

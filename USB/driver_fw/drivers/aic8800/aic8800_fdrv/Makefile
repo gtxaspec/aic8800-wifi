@@ -1,3 +1,6 @@
+# Shared compatibility is confined to this module build.
+ccflags-y += -include $(src)/../aic_linux73_compat.h
+
 EXTRA_CFLAGS += $(USER_EXTRA_CFLAGS)
 EXTRA_CFLAGS += -Wno-implicit-fallthrough
 #EXTRA_CFLAGS += -Wno-unused-variable

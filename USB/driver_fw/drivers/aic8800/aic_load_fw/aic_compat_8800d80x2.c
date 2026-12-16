@@ -1,4 +1,3 @@
-#include "aic_linux73_compat.h"
 #include "aic_txrxif.h"
 #include "aicwf_usb.h"
 #include "aicbluetooth.h"

@@ -1,4 +1,3 @@
-#include "aic_linux73_compat.h"
 /**
  * aicwf_bus.c
  *

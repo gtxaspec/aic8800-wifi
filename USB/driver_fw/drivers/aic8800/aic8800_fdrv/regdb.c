@@ -1,4 +1,3 @@
-#include "aic_linux73_compat.h"
 #include <linux/nl80211.h>
 #include <net/cfg80211.h>
 #include <linux/version.h>

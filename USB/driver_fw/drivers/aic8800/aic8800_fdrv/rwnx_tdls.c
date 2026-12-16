@@ -1,4 +1,3 @@
-#include "aic_linux73_compat.h"
 #if LINUX_VERSION_CODE < KERNEL_VERSION(7, 3, 0)
 #define tdls_discover_resp u.tdls_discover_resp
 #endif

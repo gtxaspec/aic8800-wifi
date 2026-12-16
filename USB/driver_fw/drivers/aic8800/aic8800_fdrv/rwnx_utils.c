@@ -1,4 +1,3 @@
-#include "aic_linux73_compat.h"
 /**
  * rwnx_utils.c
  *

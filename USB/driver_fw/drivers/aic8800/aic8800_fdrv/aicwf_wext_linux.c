@@ -1,4 +1,3 @@
-#include "aic_linux73_compat.h"
 #include <linux/etherdevice.h>
 #include <linux/netdevice.h>
 #include <net/netlink.h>

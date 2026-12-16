@@ -1,3 +1,6 @@
+# Shared compatibility is confined to this module build.
+ccflags-y += -include $(src)/../aic_linux73_compat.h
+
 CONFIG_USB_SUPPORT =y
 CONFIG_RFTEST =y
 CONFIG_USB_BT =y

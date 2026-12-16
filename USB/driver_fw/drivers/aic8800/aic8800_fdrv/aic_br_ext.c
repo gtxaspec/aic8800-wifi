@@ -1,4 +1,3 @@
-#include "aic_linux73_compat.h"
 /******************************************************************************
  *
  * Copyright(c) 2007 - 2017 Realtek Corporation.

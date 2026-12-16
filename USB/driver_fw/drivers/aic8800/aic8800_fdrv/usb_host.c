@@ -1,4 +1,3 @@
-#include "aic_linux73_compat.h"
 /**
  * usb_host.c
  *

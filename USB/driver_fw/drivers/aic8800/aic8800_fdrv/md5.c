@@ -1,4 +1,3 @@
-#include "aic_linux73_compat.h"
 #include <linux/memory.h>
 #include "md5.h"
  

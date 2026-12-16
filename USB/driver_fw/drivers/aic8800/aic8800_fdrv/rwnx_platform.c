@@ -1,4 +1,3 @@
-#include "aic_linux73_compat.h"
 /**
  ******************************************************************************
  *
@@ -845,7 +844,7 @@ static int rwnx_plat_ihex_fw_upload(struct rwnx_plat *rwnx_plat, u8* fw_addr,
 
 #define IHEX_READ8(_val, _cs) {                  \
         hex_buff[2] = 0;                         \
-        memcpy(hex_buff, src, 2);               \
+        strncpy(hex_buff, src, 2);               \
         if (kstrtou8(hex_buff, 16, &_val))       \
             goto end;                            \
         src += 2;                                \
@@ -855,7 +854,7 @@ static int rwnx_plat_ihex_fw_upload(struct rwnx_plat *rwnx_plat, u8* fw_addr,
 
 #define IHEX_READ16(_val) {                        \
         hex_buff[4] = 0;                           \
-        memcpy(hex_buff, src, 4);                 \
+        strncpy(hex_buff, src, 4);                 \
         if (kstrtou16(hex_buff, 16, &_val))        \
             goto end;                              \
         src += 4;                                  \
@@ -864,7 +863,7 @@ static int rwnx_plat_ihex_fw_upload(struct rwnx_plat *rwnx_plat, u8* fw_addr,
 
 #define IHEX_READ32(_val) {                              \
         hex_buff[8] = 0;                                 \
-        memcpy(hex_buff, src, 8);                       \
+        strncpy(hex_buff, src, 8);                       \
         if (kstrtouint(hex_buff, 16, &_val))             \
             goto end;                                    \
         src += 8;                                        \
@@ -875,7 +874,7 @@ static int rwnx_plat_ihex_fw_upload(struct rwnx_plat *rwnx_plat, u8* fw_addr,
 #define IHEX_READ32_PAD(_val, _nb) {                    \
         memset(hex_buff, '0', 8);                       \
         hex_buff[8] = 0;                                \
-        memcpy(hex_buff, src, (2 * _nb));              \
+        strncpy(hex_buff, src, (2 * _nb));              \
         if (kstrtouint(hex_buff, 16, &_val))            \
             goto end;                                   \
         src += (2 * _nb);                               \
@@ -2794,7 +2793,7 @@ int ParseQualifiedString(char *In, u32 *Start, char *Out, char LeftQualifier, ch
     if (c == '\0')
         return 0;
     j = (*Start) - 2;
-    memcpy((char *)Out, (const char *)(In + i), j - i + 1);
+    strncpy((char *)Out, (const char *)(In + i), j - i + 1);
     return 1;
 }
 

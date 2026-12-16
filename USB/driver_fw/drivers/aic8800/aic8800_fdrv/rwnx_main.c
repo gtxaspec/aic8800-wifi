@@ -1,18 +1,3 @@
-#include "aic_linux73_compat.h"
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 3, 0)
-#define aic_new_sta(dev, mac, sinfo, gfp) cfg80211_new_sta((dev)->ieee80211_ptr, mac, sinfo, gfp)
-#define aic_del_sta(dev, mac, gfp) cfg80211_del_sta((dev)->ieee80211_ptr, mac, gfp)
-#else
-#define aic_new_sta cfg80211_new_sta
-#define aic_del_sta cfg80211_del_sta
-#endif
-
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 3, 0)
-#define aic_probe_status(dev, mac, cookie, ack, sig, valid, gfp) cfg80211_probe_status(dev, mac, cookie, -1, ack, sig, valid, gfp)
-#else
-#define aic_probe_status cfg80211_probe_status
-#endif
-
 /**
  ******************************************************************************
  *
@@ -3160,7 +3145,11 @@ static int rwnx_cfg80211_add_station(struct wiphy *wiphy,
                 #if LINUX_VERSION_CODE < KERNEL_VERSION(4, 0, 0)
                 sinfo.filled |= STATION_INFO_ASSOC_REQ_IES;
                 #endif
-		        aic_new_sta(rwnx_vif->ndev, sta->mac_addr, &sinfo, GFP_KERNEL);
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 3, 0)
+                cfg80211_new_sta(&rwnx_vif->wdev, sta->mac_addr, &sinfo, GFP_KERNEL);
+#else
+                cfg80211_new_sta(rwnx_vif->ndev, sta->mac_addr, &sinfo, GFP_KERNEL);
+#endif
             }
 #ifdef CONFIG_RWNX_BFMER
             if (rwnx_hw->mod_params->bfmer)
@@ -3263,7 +3252,11 @@ static int rwnx_cfg80211_del_station_compat(struct wiphy *wiphy,
 				}
 			}
             		if (rwnx_vif->wdev.iftype == NL80211_IFTYPE_AP || rwnx_vif->wdev.iftype == NL80211_IFTYPE_P2P_GO) {
-                		aic_del_sta(rwnx_vif->ndev, cur->mac_addr, GFP_KERNEL);
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 3, 0)
+                cfg80211_del_sta(&rwnx_vif->wdev, cur->mac_addr, GFP_KERNEL);
+#else
+                cfg80211_del_sta(rwnx_vif->ndev, cur->mac_addr, GFP_KERNEL);
+#endif
             		}
 
 #ifdef AICWF_RX_REORDER
@@ -3381,7 +3374,7 @@ void apm_staloss_work_process(struct work_struct *work)
 			}
 		}
 		   // if (rwnx_vif->wdev.iftype == NL80211_IFTYPE_AP || rwnx_vif->wdev.iftype == NL80211_IFTYPE_P2P_GO) {
-		//		aic_del_sta(rwnx_vif->ndev, cur->mac_addr, GFP_KERNEL);
+		//		cfg80211_del_sta(rwnx_vif->ndev, cur->mac_addr, GFP_KERNEL);
 		//	}
 
 #ifdef AICWF_RX_REORDER
@@ -3457,14 +3450,22 @@ void apm_probe_sta_work_process(struct work_struct *work)
        printk("sta %pM found = %d\n", mac, found);
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(4, 17, 0)
        if(found)
-               aic_probe_status(rwnx_vif->ndev, mac, (u64)rwnx_vif->sta_probe.probe_id, 1, 0, false, GFP_ATOMIC);
+               cfg80211_probe_status(rwnx_vif->ndev, mac, (u64)rwnx_vif->sta_probe.probe_id,
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 3, 0)
+                                     -1,
+#endif
+                                     1, 0, false, GFP_ATOMIC);
        else
-               aic_probe_status(rwnx_vif->ndev, mac, (u64)rwnx_vif->sta_probe.probe_id, 0, 0, false, GFP_ATOMIC);
+               cfg80211_probe_status(rwnx_vif->ndev, mac, (u64)rwnx_vif->sta_probe.probe_id,
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 3, 0)
+                                     -1,
+#endif
+                                     0, 0, false, GFP_ATOMIC);
 #else
        if(found)
-                aic_probe_status(rwnx_vif->ndev, mac, (u64)rwnx_vif->sta_probe.probe_id, 1, GFP_ATOMIC);
+                cfg80211_probe_status(rwnx_vif->ndev, mac, (u64)rwnx_vif->sta_probe.probe_id, 1, GFP_ATOMIC);
         else
-                aic_probe_status(rwnx_vif->ndev, mac, (u64)rwnx_vif->sta_probe.probe_id, 0, GFP_ATOMIC);
+                cfg80211_probe_status(rwnx_vif->ndev, mac, (u64)rwnx_vif->sta_probe.probe_id, 0, GFP_ATOMIC);
 #endif
        rwnx_vif->sta_probe.probe_id ++;
 }
@@ -3922,7 +3923,7 @@ int rwnx_cfg80211_set_monitor_channel_(struct wiphy *wiphy,
 
 /**
  * @probe_client: probe an associated client, must return a cookie that it
- *	later passes to aic_probe_status().
+ *	later passes to cfg80211_probe_status().
  */
 int rwnx_cfg80211_probe_client(struct wiphy *wiphy, struct net_device *dev,
             const u8 *peer, u64 *cookie)

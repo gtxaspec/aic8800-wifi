@@ -1,4 +1,3 @@
-#include "aic_linux73_compat.h"
 #include"aicwf_tcp_ack.h"
 //#include"rwnx_tx.h"
 //#include "aicwf_tcp_ack.h"
